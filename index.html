@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization -->
+    <title>🏔️ 合歡山與清境農場互動旅遊規劃系統 | Hehuanshan & Cingjing Farm Planner</title>
+    <meta name="description" content="專為台灣高山旅遊設計的頂級互動規劃系統。收錄合歡山半日遊與清境農場二日遊經典行程，配備高海拔適應性安全評估測驗、智慧型即時預算計算機、四季天氣模擬與穿搭指南，助您輕鬆規劃完美假期。">
+    <meta name="keywords" content="合歡山, 清境農場, 合歡山半日遊, 清境農場二日遊, 旅遊規劃, 高山症評估, 武嶺日出, 青青草原, 台灣高山旅遊">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="🏔️ 合歡山與清境農場互動旅遊規劃系統">
+    <meta property="og:description" content="整合日出登山與慢活草原的完美假期規劃。智慧預算、高山症評估與天氣穿搭指南一應俱全。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/hehuanshan_sunrise.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo-area" id="nav-logo">
+                <span class="logo-emoji">🏔️</span>
+                <div class="logo-text">
+                    <span class="brand-title">山域慢行</span>
+                    <span class="brand-subtitle">Hehuan & Cingjing Guide</span>
+                </div>
+            </a>
+            
+            <nav class="nav-menu" aria-label="主要導覽">
+                <a href="#itinerary-section" class="nav-link active" id="link-itinerary">互動行程</a>
+                <a href="#quiz-section" class="nav-link" id="link-quiz">高山評估</a>
+                <a href="#budget-section" class="nav-link" id="link-budget">預算規劃</a>
+                <a href="#weather-section" class="nav-link" id="link-weather">氣候模擬</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-switch" aria-label="切換亮暗色模式">
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="22" height="22">
+                        <circle cx="12" cy="12" r="5" fill="currentColor"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="22" height="22">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <a href="#budget-section" class="btn-primary-sm" id="btn-quick-plan">開始規劃</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Parallax Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-background">
+                <div class="hero-overlay"></div>
+                <img src="assets/hehuanshan_sunrise.png" alt="合歡山日出壯麗雲海" class="hero-img active" id="hero-img-hehuan">
+                <img src="assets/cingjing_grassland.png" alt="清境農場翠綠草原" class="hero-img" id="hero-img-cingjing">
+            </div>
+            
+            <div class="hero-content">
+                <div class="badge" id="hero-badge">TAIWAN ALPINE ESCAPE</div>
+                <h1 class="hero-title" id="hero-main-title">橫跨雲海與綠茵的<br><span class="gradient-text">高山璀璨樂章</span></h1>
+                <p class="hero-lead" id="hero-sub-title">從海拔 3,275 公尺的合歡星空日出，到 1,750 公尺清境農場的歐風慢活草原，為您量身打造極致的感官避暑之旅。</p>
+                
+                <div class="hero-selectors">
+                    <button class="selector-card active" data-target="hehuan" id="select-hehuan-card">
+                        <div class="selector-card-content">
+                            <span class="selector-duration">半日精華</span>
+                            <h3>合歡山群峰之旅</h3>
+                            <p>觀星日出、最親民百岳體驗</p>
+                        </div>
+                        <span class="selector-arrow">→</span>
+                    </button>
+                    <button class="selector-card" data-target="cingjing" id="select-cingjing-card">
+                        <div class="selector-card-content">
+                            <span class="selector-duration">二日慢活</span>
+                            <h3>清境農場度假遊</h3>
+                            <p>青青草原、高空步道、英式花園</p>
+                        </div>
+                        <span class="selector-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator" id="btn-scroll-down">
+                <span>往下探索</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Itinerary Section -->
+        <section class="itinerary-section" id="itinerary-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Itinerary Guide</span>
+                    <h2 class="section-title">雙線互動行程探索</h2>
+                    <p class="section-desc">點擊下方按鈕切換不同長度的旅程，並點擊時間軸上的各節點，探索豐富的景點細節與在地專家攻略。</p>
+                    
+                    <div class="itinerary-toggle-container">
+                        <button class="itinerary-toggle-btn active" id="btn-toggle-hehuan">
+                            <span class="emoji">🌄</span> 合歡山半日遊 (日出/登山)
+                        </button>
+                        <button class="itinerary-toggle-btn" id="btn-toggle-cingjing">
+                            <span class="emoji">🐑</span> 清境農場二日遊 (慢活渡假)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="itinerary-display-grid">
+                    <!-- Left: Interactive Timeline -->
+                    <div class="timeline-column card-glass">
+                        <div class="timeline-header">
+                            <span class="timeline-route-title" id="timeline-route-title">合歡山日出與最美百岳半日遊</span>
+                            <span class="timeline-meta" id="timeline-route-meta">時間：4.5小時 | 難度：入門~中等</span>
+                        </div>
+                        
+                        <div class="timeline-wrapper" id="timeline-container">
+                            <!-- JS Will Render timeline nodes dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Dynamic Detail Panel -->
+                    <div class="detail-column card-glass" id="detail-panel">
+                        <div class="detail-image-container">
+                            <img src="assets/hehuanshan_sunrise.png" alt="景點預覽" class="detail-main-img" id="detail-image">
+                            <span class="detail-time-tag" id="detail-time-tag">03:30</span>
+                        </div>
+                        
+                        <div class="detail-body">
+                            <div class="detail-title-row">
+                                <h3 class="detail-title" id="detail-title">清境民宿出發 (觀日接駁車)</h3>
+                                <div class="difficulty-rating" id="detail-difficulty-badge">
+                                    <span class="difficulty-label">難易度</span>
+                                    <span class="difficulty-stars" id="detail-difficulty">★☆☆☆☆</span>
+                                </div>
+                            </div>
+                            
+                            <p class="detail-desc" id="detail-description">
+                                搭乘合歡山觀日專用巴士，自清境各民宿接駁出發。沿著台14甲線合歡山公路攀升，夜色中穿梭於山林間，司機會沿路講解星座與高山生態。
+                            </p>
+                            
+                            <div class="detail-grid">
+                                <div class="detail-meta-box">
+                                    <span class="meta-label">建議停留</span>
+                                    <span class="meta-val" id="detail-duration">50 分鐘</span>
+                                </div>
+                                <div class="detail-meta-box">
+                                    <span class="meta-label">海拔高度</span>
+                                    <span class="meta-val" id="detail-altitude">1,750m → 3,000m</span>
+                                </div>
+                            </div>
+
+                            <div class="pro-tip-box">
+                                <div class="pro-tip-header">
+                                    <span class="pro-tip-icon">💡</span>
+                                    <h4>在地專家攻略</h4>
+                                </div>
+                                <p class="pro-tip-text" id="detail-protip">
+                                    車內備有暖氣，但下車後氣溫通常比清境低10度以上。請務必將羽絨衣與毛帽穿戴好再下車，避免頭部吹風受寒引發頭痛。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section (High-Altitude Safety & Suitability) -->
+        <section class="quiz-section" id="quiz-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Altitude Health & Gear</span>
+                    <h2 class="section-title">高山安全適應性與裝備評估</h2>
+                    <p class="section-desc">合歡山群峰海拔皆在 3,000 公尺以上，氣溫與氣壓與平地差異極大。花兩分鐘完成以下評估，我們將為您生成個人化的健康指標與打包清單！</p>
+                </div>
+
+                <div class="quiz-container-inner card-glass">
+                    <!-- Quiz Progress Tracker -->
+                    <div class="quiz-progress-bar-wrapper">
+                        <div class="quiz-progress-label">測驗進度：步驟 <span id="quiz-current-step">1</span> / 4</div>
+                        <div class="quiz-progress-track">
+                            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Slide Container for Quiz steps -->
+                    <div class="quiz-steps-wrapper">
+                        <!-- Step 1: Physical health condition -->
+                        <div class="quiz-step-pane active" data-step="1">
+                            <h3 class="step-question">1. 您或您的同行者目前的身體狀況如何？</h3>
+                            <p class="step-sub">（高海拔環境會使呼吸與心跳加快，若有潛在狀況需特別留意）</p>
+                            <div class="quiz-options-grid">
+                                <label class="quiz-option-card">
+                                    <input type="checkbox" name="health" value="cv">
+                                    <span class="option-content">
+                                        <span class="option-icon">❤️</span>
+                                        <span class="option-text">有心血管疾病、高血壓或氣喘病史</span>
+                                    </span>
+                                </label>
+                                <label class="quiz-option-card">
+                                    <input type="checkbox" name="health" value="age">
+                                    <span class="option-content">
+                                        <span class="option-icon">👶</span>
+                                        <span class="option-text">有小於 4 歲的幼童或大於 70 歲的長輩同行</span>
+                                    </span>
+                                </label>
+                                <label class="quiz-option-card">
+                                    <input type="checkbox" name="health" value="cold">
+                                    <span class="option-content">
+                                        <span class="option-icon">🤒</span>
+                                        <span class="option-text">目前正感冒、發燒或嚴重睡眠不足</span>
+                                    </span>
+                                </label>
+                                <label class="quiz-option-card">
+                                    <input type="checkbox" name="health" value="none" id="health-none">
+                                    <span class="option-content">
+                                        <span class="option-icon">💪</span>
+                                        <span class="option-text">身體狀況優良，無上述任何情況</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: High Altitude Experience -->
+                        <div class="quiz-step-pane" data-step="2">
+                            <h3 class="step-question">2. 您過去是否有登高山或海拔 2,500m 以上的經驗？</h3>
+                            <p class="step-sub">（過往經驗有助於評估您身體對於稀薄空氣的適應速度）</p>
+                            <div class="quiz-options-grid">
+                                <label class="quiz-option-card">
+                                    <input type="radio" name="experience" value="often">
+                                    <span class="option-content">
+                                        <span class="option-icon">🧗</span>
+                                        <span class="option-text">經常攀登百岳，適應高海拔環境無阻礙</span>
+                                    </span>
+                                </label>
+                                <label class="quiz-option-card">
+                                    <input type="radio" name="experience" value="once">
+                                    <span class="option-content">
+                                        <span class="option-icon">🚶</span>
+                                        <span class="option-text">有幾次经验，曾有輕微頭痛但可快速恢復</span>
+                                    </span>
+                                </label>
+                                <label class="quiz-option-card">
+                                    <input type="radio" name="experience" value="none" checked>
+                                    <span class="option-content">
+                                        <span class="option-icon">🛬</span>
+                                        <span class="option-text">這是第一次造訪海拔 3,000 公尺以上的高山</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Exercise habits -->
+                        <div class="quiz-step-pane" data-step="3">
+                            <h3 class="step-question">3. 您平日的運動頻率與體能狀況為何？</h3>
+                            <p class="step-sub">（石門山與合歡尖山步道雖短，但陡升路段在高海拔處仍會加倍消耗體力）</p>
+                            <div class="quiz-options-grid">
+                                <label class="quiz-option-card">
+                                    <input type="radio" name="experience-exercise" value="active">
+                                    <span class="option-content">
+                                        <span class="option-icon">🏃</span>
+                                        <span class="option-text">有規律運動習慣（每週 3 次以上跑步/重訓）</span>
+                                    </span>
+                                </label>
+                                <label class="quiz-option-card">
+                                    <input type="radio" name="experience-exercise" value="sometimes" checked>
+                                    <span class="option-content">
+                                        <span class="option-icon">🚲</span>
+                                        <span class="option-text">偶爾散步或騎腳踏車，體能大致正常</span>
+                                    </span>
+                                </label>
+                                <label class="quiz-option-card">
+                                    <input type="radio" name="experience-exercise" value="sedentary">
+                                    <span class="option-content">
+                                        <span class="option-icon">🛋️</span>
+                                        <span class="option-text">久坐族群，平日極少運動，容易氣喘</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Temperature tolerance -->
+                        <div class="quiz-step-pane" data-step="4">
+                            <h3 class="step-question">4. 您對於低溫環境的耐受度如何？</h3>
+                            <p class="step-sub">（合歡山頂終年風大且低溫，清晨日出時可能僅有 0 ~ 8°C）</p>
+                            <div class="quiz-options-grid">
+                                <label class="quiz-option-card">
+                                    <input type="radio" name="cold-tolerance" value="good">
+                                    <span class="option-content">
+                                        <span class="option-icon">🏂</span>
+                                        <span class="option-text">非常不怕冷，平時冬天只穿薄夾克</span>
+                                    </span>
+                                </label>
+                                <label class="quiz-option-card">
+                                    <input type="radio" name="cold-tolerance" value="normal" checked>
+                                    <span class="option-content">
+                                        <span class="option-icon">🧣</span>
+                                        <span class="option-text">正常耐寒，寒流來時需要穿戴大衣與手套</span>
+                                    </span>
+                                </label>
+                                <label class="quiz-option-card">
+                                    <input type="radio" name="cold-tolerance" value="poor">
+                                    <span class="option-content">
+                                        <span class="option-icon">🥶</span>
+                                        <span class="option-text">極度怕冷，稍微吹風手腳就容易冰冷麻木</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Navigation Buttons -->
+                    <div class="quiz-nav-row">
+                        <button class="btn-secondary" id="btn-quiz-prev" disabled>上一步</button>
+                        <button class="btn-primary" id="btn-quiz-next">下一步</button>
+                    </div>
+
+                    <!-- Quiz Results Panel (Hidden Initially) -->
+                    <div class="quiz-results-panel" id="quiz-results" style="display: none;">
+                        <div class="results-grid">
+                            <!-- Left: Metric gauges -->
+                            <div class="results-score-card">
+                                <h3>適應力診斷結果</h3>
+                                
+                                <div class="gauge-wrapper">
+                                    <svg viewBox="0 0 100 100" class="gauge">
+                                        <circle class="gauge-bg" cx="50" cy="50" r="45" />
+                                        <circle class="gauge-fill" id="score-gauge" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283" />
+                                        <text x="50" y="55" class="gauge-text" id="score-text">0%</text>
+                                    </svg>
+                                </div>
+                                
+                                <div class="status-badge status-warning" id="readiness-badge">中度風險，請小心適應</div>
+                                <p class="results-summary" id="readiness-summary">您的體能狀態良好，但因為是首次挑戰 3,000 公尺以上高山，請務必隨時關注身體微小變化，並做好嚴格的保暖工作。</p>
+                            </div>
+
+                            <!-- Right: Personal luggage packing checklist -->
+                            <div class="results-packing-card">
+                                <div class="packing-header">
+                                    <h3>🎒 個人專屬打包核對表</h3>
+                                    <button class="btn-text-sm" id="btn-reset-checklist">重置</button>
+                                </div>
+                                <p class="packing-intro">我們已依您的健康與耐寒評估，為您篩選出最關鍵的攜帶裝備。上山前逐一確認吧！</p>
+                                
+                                <div class="checklist-group" id="packing-checklist-container">
+                                    <!-- Dynamic Packing Items -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="results-action-row">
+                            <button class="btn-outline" id="btn-restart-quiz">重新測驗</button>
+                            <a href="#budget-section" class="btn-primary">進行下一步：估算行程花費</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Budget & Custom Planner Section -->
+        <section class="budget-section" id="budget-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Smart Calculator</span>
+                    <h2 class="section-title">智慧行程客製與預算估算</h2>
+                    <p class="section-desc">自由配搭您的交通、住宿與遊樂體驗，系統將即時分析您的花費明細，協助您快速完成旅遊藍圖與財務預估。</p>
+                </div>
+
+                <div class="budget-grid">
+                    <!-- Left: Control panel form -->
+                    <div class="budget-controls card-glass">
+                        <h3>🛠️ 訂製您的專屬行程</h3>
+                        
+                        <form id="budget-form">
+                            <!-- Travel Companions -->
+                            <div class="form-group">
+                                <div class="form-label-row">
+                                    <label for="input-people">出遊人數</label>
+                                    <span class="form-badge-val" id="val-people">2 人</span>
+                                </div>
+                                <input type="range" id="input-people" min="1" max="10" value="2" class="slider-styled">
+                                <span class="input-tip">多數包車與多人合住家庭房可均分成本，人多更划算！</span>
+                            </div>
+
+                            <!-- Tour Type selection -->
+                            <div class="form-group">
+                                <label>欲規劃的行程路線</label>
+                                <div class="checkbox-options-grid">
+                                    <label class="custom-checkbox-card">
+                                        <input type="checkbox" id="select-hehuan-tour" checked>
+                                        <span class="checkbox-card-inner">
+                                            <span class="title">🌅 合歡山半日遊</span>
+                                            <span class="sub">包含日出接駁與百岳步道</span>
+                                        </span>
+                                    </label>
+                                    
+                                    <label class="custom-checkbox-card">
+                                        <input type="checkbox" id="select-cingjing-tour" checked>
+                                        <span class="checkbox-card-inner">
+                                            <span class="title">🐑 清境農場二日遊</span>
+                                            <span class="sub">慢活青青草原與歐風莊園</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Transportation Selection -->
+                            <div class="form-group">
+                                <label for="select-transport">交通接駁方式</label>
+                                <div class="custom-select-wrapper">
+                                    <select id="select-transport">
+                                        <option value="bus">大眾客運 + 園區接駁 (每人約 NT$600)</option>
+                                        <option value="self">自駕租車 (每日約 NT$1,800 + 油錢)</option>
+                                        <option value="shuttle" selected>清境共乘接駁車 + 合歡山日出專車 (高CP值首選，每人 NT$1,200)</option>
+                                        <option value="charter">豪華 VIP 六人座包車一日遊 (尊榮隨行，每日 NT$6,500)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Accommodation Selection -->
+                            <div class="form-group" id="group-accommodation">
+                                <label for="select-lodging">清境民宿住宿風格 (一晚)</label>
+                                <div class="custom-select-wrapper">
+                                    <select id="select-lodging">
+                                        <option value="backpack">青年旅館 / 平價商旅 (約 NT$1,800/房)</option>
+                                        <option value="standard" selected>經典溫馨歐風民宿 (含早餐，約 NT$3,600/房)</option>
+                                        <option value="luxury">頂級奢華星空景觀別墅 (含精緻早晚餐，約 NT$8,000/房)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Experience Tickets Add-ons -->
+                            <div class="form-group">
+                                <label>加購景點與獨特體驗</label>
+                                <div class="experience-list">
+                                    <label class="experience-item">
+                                        <input type="checkbox" name="addons" value="skywalk" checked>
+                                        <div class="exp-info">
+                                            <span class="name">🌉 清境高空景觀步道門票</span>
+                                            <span class="desc">俯瞰中央山脈與綿羊放牧</span>
+                                        </div>
+                                        <span class="price">NT$50/人</span>
+                                    </label>
+                                    
+                                    <label class="experience-item">
+                                        <input type="checkbox" name="addons" value="swiss" checked>
+                                        <div class="exp-info">
+                                            <span class="name">🌷 小瑞士花園門票 (含水舞秀)</span>
+                                            <span class="desc">北歐風童話花園夜間漫步</span>
+                                        </div>
+                                        <span class="price">NT$150/人</span>
+                                    </label>
+
+                                    <label class="experience-item">
+                                        <input type="checkbox" name="addons" value="stargazing">
+                                        <div class="exp-info">
+                                            <span class="name">🌌 暗空公園專業觀星引導</span>
+                                            <span class="desc">配備專業折射式天文望遠鏡</span>
+                                        </div>
+                                        <span class="price">NT$350/人</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right: Dynamic Live Result Statement -->
+                    <div class="budget-summary-panel card-glass">
+                        <div class="summary-card-header">
+                            <span class="plan-badge" id="plan-style-badge">精緻溫馨之旅</span>
+                            <h3>預估旅行費用與規劃書</h3>
+                        </div>
+
+                        <!-- Price Large Indicator -->
+                        <div class="price-display-wrapper">
+                            <span class="currency">NT$</span>
+                            <span class="total-price" id="total-price-display">9,300</span>
+                            <span class="per-person" id="per-person-display">(平均每人 NT$4,650)</span>
+                        </div>
+
+                        <div class="budget-divider"></div>
+
+                        <!-- Itemized Breakdown -->
+                        <div class="breakdown-area">
+                            <h4>📊 花費明細預估</h4>
+                            <div class="breakdown-list" id="breakdown-items-container">
+                                <!-- JS will insert elements here -->
+                            </div>
+                        </div>
+
+                        <div class="budget-divider"></div>
+
+                        <!-- Itinerary Overview Summary card -->
+                        <div class="itinerary-summary-card">
+                            <div class="summary-info">
+                                <h4>📅 已規劃的行程包含：</h4>
+                                <ul class="summary-features-list" id="plan-features-list">
+                                    <!-- Dynamic checklist -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Output actions -->
+                        <div class="action-buttons-group">
+                            <button class="btn-primary" id="btn-save-plan">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                    <polyline points="7 3 7 8 15 8"></polyline>
+                                </svg>
+                                儲存目前規劃
+                            </button>
+                            <button class="btn-outline" id="btn-print-plan">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                                匯出列印版面
+                            </button>
+                        </div>
+                        <p class="autosave-notice" id="autosave-timestamp">尚未存檔，點擊按鈕可隨時保存行程至瀏覽器。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather and Outfit Simulator Section -->
+        <section class="weather-section" id="weather-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Weather & Season</span>
+                    <h2 class="section-title">四季氣候與穿著搭配模擬器</h2>
+                    <p class="section-desc">山區天氣多變，合歡山日出氣溫更是難以捉摸。點擊下方不同月份，一秒查看山頂與清境兩地的真實氣溫落差、降雨機率與穿衣穿鞋對策。</p>
+                </div>
+
+                <!-- Season Selection Slider -->
+                <div class="seasons-grid">
+                    <button class="season-btn" data-month="3">
+                        <span class="season-icon">🌸</span>
+                        <span class="season-name">春櫻 (3-5月)</span>
+                    </button>
+                    <button class="season-btn active" data-month="7">
+                        <span class="season-icon">🍃</span>
+                        <span class="season-name">夏避暑 (6-8月)</span>
+                    </button>
+                    <button class="season-btn" data-month="10">
+                        <span class="season-icon">🍁</span>
+                        <span class="season-name">秋楓 (9-11月)</span>
+                    </button>
+                    <button class="season-btn" data-month="1">
+                        <span class="season-icon">❄️</span>
+                        <span class="season-name">冬雪 (12-2月)</span>
+                    </button>
+                </div>
+
+                <!-- Weather Display Cards -->
+                <div class="weather-details-grid">
+                    <!-- Location 1: Cingjing Farm -->
+                    <div class="weather-card card-glass">
+                        <div class="weather-card-header">
+                            <span class="location-tag">海拔 1,750m</span>
+                            <h3>🐑 清境農場氣候</h3>
+                        </div>
+                        
+                        <div class="weather-main-row">
+                            <div class="temp-big">
+                                <span class="temp-number" id="temp-cingjing">18°C ~ 25°C</span>
+                                <span class="temp-label">日夜溫差大</span>
+                            </div>
+                            <div class="weather-visual-icon" id="icon-cingjing">☀️</div>
+                        </div>
+
+                        <div class="weather-stats">
+                            <div class="stat-item">
+                                <span class="label">平均降雨機率</span>
+                                <span class="val" id="rain-cingjing">30%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="label">體感舒適度</span>
+                                <span class="val" id="comfort-cingjing">涼爽怡人，避暑天堂</span>
+                            </div>
+                        </div>
+
+                        <div class="weather-advice-box">
+                            <h4>👕 建議穿搭</h4>
+                            <p id="advice-wear-cingjing">白天短袖加薄防曬外套，太陽下山後需加一件薄針織衫或風衣，採洋蔥式穿法最合宜。</p>
+                        </div>
+                    </div>
+
+                    <!-- Location 2: Hehuanshan Peak -->
+                    <div class="weather-card card-glass">
+                        <div class="weather-card-header">
+                            <span class="location-tag">海拔 3,275m</span>
+                            <h3>🌄 合歡山頂氣候 (清晨)</h3>
+                        </div>
+                        
+                        <div class="weather-main-row">
+                            <div class="temp-big">
+                                <span class="temp-number" id="temp-hehuan">6°C ~ 12°C</span>
+                                <span class="temp-label" id="temp-label-hehuan">清晨極低溫，風力強勁</span>
+                            </div>
+                            <div class="weather-visual-icon" id="icon-hehuan">💨</div>
+                        </div>
+
+                        <div class="weather-stats">
+                            <div class="stat-item">
+                                <span class="label">平均風速</span>
+                                <span class="val" id="wind-hehuan">4 級 (陣風強)</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="label">高山症風險評等</span>
+                                <span class="val text-warning" id="danger-hehuan">中高 (強烈紫外線與低壓)</span>
+                            </div>
+                        </div>
+
+                        <div class="weather-advice-box">
+                            <h4>🧣 建議穿搭與必備品</h4>
+                            <p id="advice-wear-hehuan">必備三層穿法：吸濕排汗內衣 + 刷毛或羽絨保暖層 + 防風防水厚外套。保暖毛帽（遮住太陽穴）與防風手套絕對不可少！</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">🏔️ 山域慢行</span>
+                <p>探索台灣脊樑之美，提供最專業、最有溫度的合歡山與清境農場自由行線上智慧指南。</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>快速連結</h4>
+                <ul>
+                    <li><a href="#itinerary-section">雙線互動行程</a></li>
+                    <li><a href="#quiz-section">高山安全評估</a></li>
+                    <li><a href="#budget-section">預算精算工具</a></li>
+                    <li><a href="#weather-section">四季穿搭模擬</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-safety">
+                <h4>⚠️ 登山安全宣告</h4>
+                <p>高海拔山區環境多變，氣溫低且氧氣稀薄。本規劃系統所估算之費用、行程與天氣資料僅供參考。行前請務必確認中央氣象署最新氣象預報與公路總局路況，並量力而行，保障自身安全。</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 山域慢行 Alpine Escapes. Created for professional adventure planning.</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic Hookup -->
+    <script src="index.js"></script>
+</body>
+</html>
